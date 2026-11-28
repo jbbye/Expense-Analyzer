@@ -1,0 +1,4 @@
+node_modules/
+expense-analyzer/dist/
+*.tsbuildinfo
+.DS_Store
