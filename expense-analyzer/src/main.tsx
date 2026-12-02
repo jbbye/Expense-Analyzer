@@ -58,8 +58,8 @@ function CreditProgress({ completed, remaining, total, repeat }: { completed: nu
   return <div className="chart-panel progress-panel"><div className="progress-track"><span className="progress-completed" style={{ width: `${completedWidth}%` }} /><span className="progress-remaining" style={{ width: `${100 - completedWidth}%` }} /></div><div className="progress-labels"><span><i className="progress-dot completed-dot" />Completed: {completed}</span><span><i className="progress-dot remaining-dot" />Remaining: {remaining}</span></div><p>{total} total credits{repeat > 0 ? ` · ${repeat} repeated/retaken credits included in attempted credits` : ''}</p></div>;
 }
 
-function CostBars({ entries, maxValue }: { entries: ChartEntry[]; maxValue?: number }) {
-  const maximum = maxValue ?? Math.max(...entries.map((entry) => entry.value), 1);
+function CostBars({ entries }: { entries: ChartEntry[] }) {
+  const maximum = Math.max(...entries.map((entry) => entry.value), 1);
   return <div className="chart-panel cost-bars">{entries.map((entry) => <div className="cost-bar-row" key={entry.label}><div className="cost-bar-heading"><span>{entry.label}</span><strong>{taka(entry.value)}</strong></div><div className="cost-bar-track"><span style={{ width: `${maximum ? (entry.value / maximum) * 100 : 0}%`, background: entry.color }} /></div></div>)}</div>;
 }
 
